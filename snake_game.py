@@ -2,29 +2,31 @@
 #  SNAKE GAME (pygame)
 #  Arrow keys to move. Eat the food, don't hit yourself.
 #  Run it:  python snake_game.py   (inside your activated venv)
+#  modified ver
 # ============================================================
 import random
 import pygame
+import math
 
 # ============================================================
 #  PART 1: GAME SETTINGS  (safe to change: start here!)
 # ============================================================
 GAME_TITLE = "Snake"
-CELL_SIZE = 25           # size of one square, in pixels
-GRID_WIDTH = 24          # how many squares across
-GRID_HEIGHT = 18         # how many squares down
+CELL_SIZE = 30           # size of one square, in pixels    #MODIFY
+GRID_WIDTH = 25          # how many squares across
+GRID_HEIGHT = 20         # how many squares down
 SPEED = 8                # moves per second: higher = faster snake
 START_LENGTH = 3         # how long the snake is at the start
 POINTS_PER_FOOD = 1      # score for each food eaten
-GROW_PER_FOOD = 1        # how many squares the snake grows per food
+GROW_PER_FOOD = 2        # how many squares the snake grows per food
 WALLS_KILL = True        # False = snake goes through walls to the other side
 
 # Colors are (red, green, blue), each from 0 to 255
-BACKGROUND_COLOR = (20, 24, 38)
-GRID_COLOR = (32, 38, 56)
-SNAKE_COLOR = (90, 200, 120)
-HEAD_COLOR = (50, 150, 80)
-FOOD_COLOR = (235, 80, 80)
+BACKGROUND_COLOR = (106, 67, 42)     
+GRID_COLOR = (0, 0, 0)
+SNAKE_COLOR = (50, 150, 80)
+HEAD_COLOR = (255, 255, 0)
+FOOD_COLOR = (255, 255, 255)
 TEXT_COLOR = (240, 240, 240)
 
 # ============================================================
@@ -36,7 +38,7 @@ HEIGHT = CELL_SIZE * GRID_HEIGHT
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption(GAME_TITLE)
 clock = pygame.time.Clock()
-font = pygame.font.Font(None, 36)
+font = pygame.font.Font("PressStart2P-Regular.ttf", 16)
 
 
 # ============================================================
@@ -73,6 +75,16 @@ def draw_text(text, y):
     """Draw text centered across the screen at height y."""
     image = font.render(text, True, TEXT_COLOR)
     screen.blit(image, (WIDTH // 2 - image.get_width() // 2, y))
+
+
+def draw_floating_text(text, y):
+    """Draw text with a smooth floating animation."""
+    floating_offset = math.sin(pygame.time.get_ticks() * 0.003) * 10
+
+    image = font.render(text, True, TEXT_COLOR)
+    x = WIDTH // 2 - image.get_width() // 2
+
+    screen.blit(image, (x, y + floating_offset))
 
 
 def draw_game(snake, food, score):
@@ -145,9 +157,13 @@ while running:
 
     # ---- 3. DRAW: paint the new frame ----
     draw_game(snake, food, score)
+
     if game_over:
-        draw_text("GAME OVER", HEIGHT // 2 - 40)
-        draw_text("Score: " + str(score) + "   R = play again   Q = quit", HEIGHT // 2)
+        draw_floating_text("GAME OVER", HEIGHT // 2 - 40)
+        draw_text("Score: " + str(score), HEIGHT // 2 + 15)
+        draw_text("R = PLAY AGAIN", HEIGHT // 2 + 55)
+        draw_text("Q = QUIT", HEIGHT // 2 + 90)
+
     pygame.display.flip()
     clock.tick(SPEED)
 
