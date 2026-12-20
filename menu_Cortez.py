@@ -72,7 +72,11 @@ def print_text():
             print ("Hello,", name, "\b!")       -->     Hello, Althea!
             ''')
             print ()
-            
+
+            print ("This demonstrates how Example No. 3 works: ")
+            name = input ("What is your name? ")
+            print ("Hello,", name, "\b!")
+            print ()
             for_zero()
             continue
 
@@ -117,8 +121,20 @@ def print_text():
         floor_division = a // b
         exponential = a ** b  
         
-        print ("The sum of", a, "and", b, "is", sum)    -->     The sum of 8 and 6 is 14
-        
+        print ("The sum of", a, "and", b, "is", sum)    -->     The sum of 8 and 6 is 14''')
+            print()
+            print ('This demonstrates how Arithmetic Operators works:')
+
+            una= int(input("Enter your 1st number: "))
+            ikalawa = int(input ("Enter your 2nd number: "))
+
+            sum = una + ikalawa
+            product = una * ikalawa
+            print()
+            print ("The sum of", una, "and", ikalawa, "is", sum)
+            print ("The product of", una, "and", ikalawa, "is", product)
+            print ()
+            print ('''
         > RELATIONAL OPERATORS - are used to compare two values and determine their relationship. The result is always either True or False.
         Examples: 
         x = 3       y = 4
@@ -131,8 +147,16 @@ def print_text():
         !=      not equal
 
         print (x > y)   -->   False
-        print (x < y)   -->   True
-        ''')
+        print (x < y)   -->   True''')
+            print ()
+            print ('This demonstrates how Relational Operators works:')
+            x = input("Enter your 1st number: ")
+            y = input ("Enter your 2nd number: ") 
+            print ()
+            print ("x > y: ",x > y)
+            print ("x < y: ",x < y)
+            print ("x == y: ",x == y)
+            print ()
             
             for_zero()
             continue
@@ -258,7 +282,20 @@ def ifelse ():
                         print ("Rejected: Fails baseline criteria")
             ''')
             print ()
+            print ("This demonstrates how conditional statements work (Refer to If-Else Example No. 1): ")
+            username = "altheaAC"
+            password = "cortez18"
 
+            u= input ("Username:")
+            p= input ("Enter your password:")
+
+            if u == username and p == password:
+                print ("Username and password correct")
+
+            else:
+                print ("Incorrect.Recheck your username and password.")
+
+            print ()
             for_zero()
             continue
 
@@ -380,7 +417,19 @@ def loops():
             0             7 
             0 0 0 0 0 0 0 7 
             ''')
+            print ()
+            print ("This demonstrates how looping works: ")
+            b_size = int(input("Enter box size: "))
 
+            for x in range(b_size):
+                for y in range(b_size):
+                    if x == 0 or y == 0 or x == b_size - 1 or y == b_size - 1:
+                        print(y if x == 0 or y == b_size - 1 else 0, end=" ")
+                    else:
+                        print(" ", end=" ")
+                print()
+
+            print ()
             for_zero()
             continue
 
@@ -612,7 +661,10 @@ lessons = {
     "IF-ELSE PROGRAMMING": 
     [
         "Meaning",
-        "Multiple If and Else Conditions"
+        '''Multiple If and Else Conditions
+            - If-Else
+            - If-Elif-Else
+            - Nested If-Else'''
     ],
 
     "LOOPS": 
@@ -640,7 +692,7 @@ lessons = {
 
 # for the list of lessons
 def lessonlist():
-    print("\n========== ALL AVAILABLE LESSONS ==========")
+    print("\n==================== LESSON OVERVIEW ====================")
 
     for topic, lesson_titles in lessons.items():
         print("\n" + topic)
@@ -656,8 +708,32 @@ def lessonlist():
         else:
             print("Invalid input. Please enter 0.")
 
+#for user
+def for_user():
+    print("\n==================== RUNNING USER-DEFINED PROGRAMS ====================")
+    print ('''As you explore the different sections containing Python-related topics, this interface also allows you to write own basic code and run it.''')
+    print("You may enter your code below.")
+    print ("Type END and Enter when you have finished writing your code.")
+    print ()
 
-#Menu
+    code = ""
+
+    while True:
+        line = input()
+
+        if line.upper() == "END":
+            break
+
+        code += line + "\n"
+
+    try:
+        exec(code)
+    except Exception as error:
+        print("Error:", error)
+
+    for_zero()
+
+#MAIN MENU
 name = str(input("Good Day! \nPlease enter your name: ")).upper()
 print ()
 print ("Welcome to this program,",name,"\b!")
@@ -674,12 +750,13 @@ if tuloy == "yes":
         print ("""
         ==================== MENU ====================
         1. PRINT FUNCTION
-        2. IF-ELSE PROGRAMMING
+        2. CONDITIONAL STATEMENTS
         3. LOOPS
-        4. LIST & DICTIONARY
+        4. LISTS & DICTIONARIES
         5. FUNCTION DEFINITION
-        6. SHOW ALL
-        7. EXIT
+        6. SHOW ALL LESSONS
+        7. RUN YOUR OWN PROGRAM
+        8. EXIT
         ==============================================
         """)
         print ()
@@ -698,6 +775,8 @@ if tuloy == "yes":
         elif pili_main == "6":
             lessonlist ()
         elif pili_main == "7":
+            for_user ()
+        elif pili_main == "8":
             print ('''I hope you learned something from this program! 
         ==========================================================================================================================================
             ''')
